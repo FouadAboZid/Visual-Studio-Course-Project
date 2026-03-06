@@ -1,0 +1,101 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Fouad's Hub";
+}
+
+<style>
+    /* Custom CSS Styling */
+    body {
+        background-color: #0d1117;
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 80vh;
+    }
+
+    .main-container {
+        text-align: center;
+        padding: 40px;
+        border: 2px solid #30363d;
+        border-radius: 20px;
+        background: rgba(22, 27, 34, 0.8);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Target the h1 for the JS animation */
+    #animated-header {
+        font-size: 3rem;
+        margin-bottom: 30px;
+        display: inline-block;
+        color: #58a6ff;
+        text-shadow: 0 0 10px rgba(88, 166, 255, 0.5);
+    }
+
+    .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        height: 0;
+        overflow: hidden;
+        max-width: 100%;
+        border-radius: 12px;
+        border: 1px solid #444;
+    }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+</style>
+
+<div class="main-container">
+    <h1 id="animated-header">Welcome, Fouad Abozid</h1>
+
+    <p>Currently playing: A favorite track to code to.</p>
+
+    <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/jfKfPfyJRdk"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+<script>
+    // JavaScript Looped Animation for the H1
+    const header = document.getElementById('animated-header');
+    let hue = 0;
+    let scale = 1;
+    let growing = true;
+
+    function animate() {
+        // Cycle through colors
+        hue = (hue + 1) % 360;
+
+        // Subtle pulsing scale
+        if (growing) {
+            scale += 0.002;
+            if (scale >= 1.1) growing = false;
+        } else {
+            scale -= 0.002;
+            if (scale <= 1.0) growing = true;
+        }
+
+        header.style.color = `hsl(${hue}, 80%, 70%)`;
+        header.style.transform = `scale(${scale})`;
+        header.style.textShadow = `0 0 20px hsl(${hue}, 80%, 50%)`;
+
+        requestAnimationFrame(animate);
+    }
+
+    // Start the loop
+    animate();
+</script>
